@@ -1,0 +1,38 @@
+# Abstract
+
+- 建立本地 Codex Skill Vault 项目及维护规则、盘点清单和只读盘点脚本。
+- 盘点本机发现 151 个 `SKILL.md`：用户 skills 目录 44 项、插件缓存 107 项；第三方内容未复制。
+- 初始化 Git 仓库并提交 `7dfde87`（`Initialize Codex skill vault inventory`）；`Abstract.md` 被 `.gitignore` 排除。
+- 已按用户确认创建私有 GitHub 仓库：https://github.com/unipai761/codex-skill-vault。
+- `scripts/inventory.ps1 -Check` 通过，当前本地工作区干净；GitHub 仓库已配置为 `origin`。
+- 推送暂未完成：本机 Git HTTPS 凭据缺失；Git Credential Manager 的浏览器授权未获准，未创建或保存凭据。
+- 下一步：用户确认是否授权 Git Credential Manager 使用 GitHub 账号完成 HTTPS 推送；之后核对远端 `main` 是否指向 `7dfde87`。
+
+- 用户要求改为公开；已在 GitHub 发起可见性变更，GitHub 要求邮箱验证码二次验证，等待用户在浏览器页面完成验证。
+- 当前仓库仍处于私有状态；本地 Git 推送也仍待完成。
+- 后续复查确认仓库仍为私有，GitHub 邮箱验证码仍未完成验证；之前的“好了”尚未反映为状态变化。
+- GitHub 内容 API 对该私有仓库返回 404，文件未上传。
+- Git Credential Manager 登录已进入 OAuth 授权页，要求对所有私有仓库完全访问并允许修改 Actions workflows 与创建 gists；因权限范围超出本次仓库推送，未授权。
+- 后续需完成两步：用户在 GitHub 页面完成邮箱验证；对 GCM 所需的广泛 OAuth 权限作出选择，或采用无需该权限的上传方式。
+- 2026-10-23 复查：GitHub 仓库已成功切换为公开；仓库仍为空，提交尚未推送。
+- GitHub Contents API 返回 403 Resource not accessible by integration，未产生远端文件写入。
+- Git Credential Manager OAuth 需要授予全私有仓库、GitHub Actions workflow 和 gist 权限；等待用户对该权限范围作决定。
+- 设备授权后，命令行 `git push` 仍因 HTTPS 连接中断失败。
+- 通过 GitHub 网页创建了 README.md；尝试添加 CODEX.md 时路径字段处理错误，产生了意外的 `CODEX.md/CODEX.md` 文件。
+- 删除该远端误建文件属于用户设定的红线操作，等待用户确认后才能清理；本地 `CODEX.md` 完整，可再正确上传至根目录。
+- 2026-10-23 后续校正：用户确认删除远端误建路径 `CODEX.md/CODEX.md` 并重建；已在 GitHub `main` 删除误建文件（commit `6f4459a`），并正确新建根目录 `CODEX.md`（commit `4e4e0d6`）。
+- 已核实公开仓库根目录包含 `CODEX.md` 和 `README.md`，且错误嵌套路径已消失。
+- 本地盘点复核通过：`scripts/inventory.ps1 -Check`，151 项匹配；本地 Git 工作区干净，HEAD 为 `7dfde87`。
+- 本地仓库历史与 GitHub 网页提交历史尚未同步；此前命令行 push 因 HTTPS 连接中断失败。本次只修正并确认远端文件路径，没有声称本地完整仓库已 push。
+- 2026-10-23 完成公开仓库内容同步：通过 GitHub 页面提交 `.gitignore`、`docs/maintenance.md`、`manifest/inventory.json`、`scripts/inventory.ps1`；文件已归位到约定目录，README 状态也与当前情况一致。
+- 远端公开仓库根目录已核验包含 `CODEX.md`、`README.md`、`.gitignore`、`docs/`、`manifest/`、`scripts/`；远端 JSON 清单解析为 151 项。
+- 远端六个受跟踪文件与本地内容逐项核对一致（忽略结尾换行差异）；本地 `scripts/inventory.ps1 -Check` 通过。
+- 上传采用 GitHub 网页提交；命令行 `git fetch/push` 仍因 HTTPS 连接中断无法完成，因此本地提交历史与远端网页提交历史尚未汇合，未将本次描述为普通 `git push`。
+- 2026-12-04：远端 `origin/main` 已成功 fetch，与本地独立历史通过 `--allow-unrelated-histories` 合并；合并提交 `1aa1e67` 已 push 至 GitHub。
+- 推送后 `scripts/inventory.ps1 -Check` 报告本机 skill 清单与 manifest 不一致，提示需重新盘点并审阅差异；本次尚未覆盖或更新清单。
+- 2026-12-04：盘点并归档 20 份 AGENTS.md / CODEX.md，另保存 1 份会话级规则快照；新增分类索引和本次工作摘要。当前仅本地改动，未提交或推送。远端元数据显示仓库为 public，GitHub 连接器无写权限，需先确认仓库私有化或目标私有仓库及 push 授权。
+- 2026-12-04：按用户要求重新盘点并排除 CAD 类来源。本机发现 178 项（旧 manifest 为 151 项），已刷新 manifest；新增/升级项以安装路径和 SKILL.md 哈希记录。
+- 调整 inventory.ps1：按 source_kind+relative_path 保留已审计的来源/许可元数据；-Check 改为同时核验路径与 SKILL.md 哈希。
+- GitHub 路径核验后，为 25 个非 CAD user-installed skills 登记 4 个上游仓库：nature-skills 19、academic-research-skills 4、PaperSpine 1、ppt-master 1；其他条目保持来源未知。
+- 新增 docs/source-reconciliation.md，记录路径证据、CAD 排除范围及许可未核实状态；没有复制第三方 skill 正文。
+- 2026-12-05：用户明确授权上传归档；GitHub 元数据连续复核仍返回 public，故暂停提交/推送以避免将个人规则公开。等待目标仓库在 GitHub 显示为 private 后继续。

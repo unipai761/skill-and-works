@@ -16,4 +16,4 @@
 
 - GitHub 仓库 unipai761/codex-skill-vault 当前为 public；用户于 2026-12-05 明确确认公开是预期，并授权直接上传。
 - 本次发布内容包括：20 份 E:\\Codex 规则文档、1 份会话规则快照、分类索引、工作摘要及 README 入口。
-- Abstract.md 属于本地交接文件，按仓库规范排除在 Git 外。
+- 按用户 2026-12-05 的明确指示，本次也纳入完整 Abstract.md；该文件原本被 .gitignore 排除，因此通过强制暂存加入公开备份。
