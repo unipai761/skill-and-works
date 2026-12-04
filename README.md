@@ -7,4 +7,3 @@
 - 本机 `~/.codex/skills` 与已发现的插件缓存目录共有 151 个 `SKILL.md`。
 - 各项来源、许可和上游版本待进一步核验。
 - 详见 `manifest/inventory.json` 和 `docs/maintenance.md`。
-
