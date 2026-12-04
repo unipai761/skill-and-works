@@ -31,6 +31,25 @@ $items = foreach ($root in $roots) {
         }
     }
 }
+$existingMetadata = @{}
+if (Test-Path -LiteralPath $OutputPath) {
+    $previous = Get-Content -LiteralPath $OutputPath -Raw | ConvertFrom-Json
+    foreach ($entry in $previous.skills) {
+        $key = "$($entry.source_kind)|$($entry.relative_path)"
+        $existingMetadata[$key] = $entry
+    }
+}
+foreach ($item in $items) {
+    $key = "$($item.source_kind)|$($item.relative_path)"
+    if ($existingMetadata.ContainsKey($key)) {
+        $previous = $existingMetadata[$key]
+        foreach ($property in $previous.PSObject.Properties) {
+            if ($property.Name -notin @('name', 'source_kind', 'source_root', 'relative_path', 'skill_md_sha256')) {
+                $item | Add-Member -NotePropertyName $property.Name -NotePropertyValue $property.Value -Force
+            }
+        }
+    }
+}
 $document = [PSCustomObject]@{
     schema_version = 1
     generated_at = (Get-Date).ToString('yyyy-MM-ddTHH:mm:ssK')
@@ -40,7 +59,9 @@ $document = [PSCustomObject]@{
 $json = $document | ConvertTo-Json -Depth 6
 if ($Check) {
     $existing = Get-Content -LiteralPath $OutputPath -Raw | ConvertFrom-Json
-    if ((@($existing.skills).Count -ne @($document.skills).Count) -or ($existing.skills.name -join '|') -ne ($document.skills.name -join '|')) {
+    $existingKeys = @($existing.skills | ForEach-Object { "$($_.source_kind)|$($_.relative_path)|$($_.skill_md_sha256)" })
+    $currentKeys = @($document.skills | ForEach-Object { "$($_.source_kind)|$($_.relative_path)|$($_.skill_md_sha256)" })
+    if (($existingKeys.Count -ne $currentKeys.Count) -or (Compare-Object $existingKeys $currentKeys)) {
         Write-Error 'Inventory differs from the committed manifest.'
         exit 1
     }
