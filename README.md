@@ -12,3 +12,4 @@
 
 - [Agent / Codex 规则文档索引](docs/agent-guides/INDEX.md)：按来源与用途查阅归档规则。
 - [2026-12-04 工作摘要](docs/work-summary-2026-12-04.md)：本次归档范围、已有成果与远端状态。
+- [面向 agent 的使用说明](docs/agent-guides/README.md)：后续 agent 的查阅顺序、分类和使用边界。
