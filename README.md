@@ -4,6 +4,11 @@
 
 ## 当前状态
 
-- 本机 `~/.codex/skills` 与已发现的插件缓存目录共有 151 个 `SKILL.md`。
-- 各项来源、许可和上游版本待进一步核验。
+- 本机 Codex skills 安装目录合计 178 个 SKILL.md。
+- 25 个非 CAD user-installed skills 的上游来源已核实；其余来源仍待核验，许可状态未逐项确认。
 - 详见 `manifest/inventory.json` 和 `docs/maintenance.md`。
+
+## 工作规范归档
+
+- [Agent / Codex 规则文档索引](docs/agent-guides/INDEX.md)：按来源与用途查阅归档规则。
+- [2026-12-04 工作摘要](docs/work-summary-2026-12-04.md)：本次归档范围、已有成果与远端状态。
