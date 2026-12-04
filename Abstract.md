@@ -36,3 +36,4 @@
 - GitHub 路径核验后，为 25 个非 CAD user-installed skills 登记 4 个上游仓库：nature-skills 19、academic-research-skills 4、PaperSpine 1、ppt-master 1；其他条目保持来源未知。
 - 新增 docs/source-reconciliation.md，记录路径证据、CAD 排除范围及许可未核实状态；没有复制第三方 skill 正文。
 - 2026-12-05：用户明确授权上传归档；GitHub 元数据连续复核仍返回 public，故暂停提交/推送以避免将个人规则公开。等待目标仓库在 GitHub 显示为 private 后继续。
+- 2026-12-05 后续：用户确认仓库公开是预期并明确要求上传；归档提交 cb00e7a 与 Abstract 提交 9bc5b93 已成功推送至 GitHub main。远端规则索引、工作摘要和 Abstract.md 已读取核验。
