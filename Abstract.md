@@ -39,3 +39,4 @@
 - 2026-12-05 后续：用户确认仓库公开是预期并明确要求上传；归档提交 cb00e7a 与 Abstract 提交 9bc5b93 已成功推送至 GitHub main。远端规则索引、工作摘要和 Abstract.md 已读取核验。
 - 2026-12-05：新增 docs/agent-guides/README.md，说明后续 agent 的规则优先级、文档查阅顺序和归档使用边界；根 README 增加入口。准备与摘要一并推送。
 - 2026-12-05：docs/agent-guides/README.md 已提交并推送（a8c3b28）；远端 main 与本地同步，agent 使用说明和工作摘要已核验。
+- 2026-12-05：工作摘要的提交记录已补全并推送（d3f761e）；agent README、Abstract.md 和分类索引均可从远端读取。
